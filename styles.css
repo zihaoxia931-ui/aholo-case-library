@@ -234,10 +234,12 @@ a.case-card:hover .image-zoom, a.case-card:focus-visible .image-zoom { backgroun
 .device-info { display:flex; gap:24px; align-items:center; }
 .device-info p { color:#57637d; font-size:14px; font-weight:600; margin:0 0 8px; }
 .device-info h3 { font-size:clamp(26px,2.3vw,34px); margin:0; letter-spacing:-.035em; line-height:1.15; }
-.device-art { --glow:#3669db; width:126px; aspect-ratio:1; flex:none; display:grid; place-items:center; border-radius:20px; background:radial-gradient(ellipse at 84% 82%,var(--glow),#101b35 98%); overflow:hidden; box-shadow:inset 0 0 0 1px #101b3520; }
-.device-art svg { width:100%; height:100%; filter:drop-shadow(0 4px 4px #03132d55); }
-#ms07 .device-art { --glow:#008e8b; }
-#hesai .device-art { --glow:#7342d9; }
+.device-art { --glow:#405fb6; width:116px; aspect-ratio:1; flex:none; display:grid; place-items:center; border-radius:15px; color:#e0eeff; background:radial-gradient(#c2d3ff38 .85px, transparent 1px) center/10px 10px, radial-gradient(ellipse at 75% 75%,var(--glow),#101b35 94%); position:relative; overflow:hidden; }
+.device-art::before, .device-art::after { content:""; position:absolute; width:110%; height:34%; border:1px solid #cfe3ff55; transform:rotate(-22deg); border-radius:50%; }
+.device-art::after { width:82%; height:23%; border-style:dashed; opacity:.6; }
+.device-art svg { width:94%; position:relative; z-index:1; }
+#ms07 .device-art { --glow:#267584; }
+#hesai .device-art { --glow:#6a51ac; }
 .lessons a { display:flex; gap:14px; align-items:center; min-height:58px; padding:10px 8px; font-weight:650; font-size:16px; line-height:1.45; transition:background .18s,color .18s; }
 .lessons a + a { border-top:1px solid #e5e7ef; }
 .lessons a > span { display:flex; align-items:baseline; gap:14px; }
@@ -260,7 +262,7 @@ body:has(.guide-player[open]) { overflow:hidden; }
 @media(max-width:940px) {
   .device { gap:18px; padding:20px; }
   .device-info { gap:14px; }
-  .device-art { width:96px; }
+  .device-art { width:84px; }
   .device-info p { font-size:12px; }
   .lessons a { font-size:14px; gap:9px; }
 }
@@ -277,7 +279,7 @@ body:has(.guide-player[open]) { overflow:hidden; }
   .device { display:block; padding:16px 16px 6px; border:1px solid var(--line); background:white; border-radius:16px; }
   .device + .device { margin-top:14px; }
   .device-info { border-bottom:1px solid #e5e7ef; padding-bottom:14px; }
-  .device-art { width:84px; border-radius:16px; }
+  .device-art { width:68px; border-radius:10px; }
   .device-info h3 { font-size:24px; }
   .device-info p { margin-bottom:5px; }
   .lessons a { padding:10px 0; min-height:60px; }
@@ -292,7 +294,6 @@ body:has(.guide-player[open]) { overflow:hidden; }
   .site-header { padding-inline:12px; column-gap:6px; }
   .guides-jump { font-size:12px; padding-inline:9px; }
   .device-info { gap:11px; }
-  .device-art { width:76px; }
   .device-info h3 { font-size:21px; }
 }
 
