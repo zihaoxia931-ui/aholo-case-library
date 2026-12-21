@@ -211,6 +211,74 @@ a.case-card:hover .image-zoom, a.case-card:focus-visible .image-zoom { backgroun
   .group-index { font-size: 20px; }
 }
 
+.guides-jump, .cases-return { display:inline-flex; align-items:center; gap:8px; min-height:42px; font-weight:700; font-size:14px; color:#c7d0ff; }
+.guides-jump { margin-right:12px; }
+.guides-jump:hover { color:white; }
+.cases-return { color:#4050bf; flex-shrink:0; }
+.cases-return:hover { text-decoration:underline; }
+.explore { padding-bottom:44px; }
+.tutorials { max-width:calc(var(--max) + 64px); margin:auto; padding:52px 32px 90px; }
+.tutorials h2 { font-size:clamp(34px,3.8vw,52px); }
+.guide-catalog { margin-top:32px; border:1px solid var(--line); border-radius:22px; overflow:hidden; background:#fff; }
+.device { padding:24px 32px; display:grid; grid-template-columns: 40% 1fr; gap:32px; align-items:center; }
+.device + .device { border-top:1px solid var(--line); }
+.device-info { display:flex; gap:24px; align-items:center; }
+.device-info p { color:#57637d; font-size:14px; font-weight:600; margin:0 0 8px; }
+.device-info h3 { font-size:clamp(26px,2.3vw,34px); margin:0; letter-spacing:-.035em; line-height:1.15; }
+.device-art { --glow:#405fb6; width:116px; aspect-ratio:1; flex:none; display:grid; place-items:center; border-radius:15px; color:#e0eeff; background:radial-gradient(#c2d3ff38 .85px, transparent 1px) center/10px 10px, radial-gradient(ellipse at 75% 75%,var(--glow),#101b35 94%); position:relative; overflow:hidden; }
+.device-art::before, .device-art::after { content:""; position:absolute; width:110%; height:34%; border:1px solid #cfe3ff55; transform:rotate(-22deg); border-radius:50%; }
+.device-art::after { width:82%; height:23%; border-style:dashed; opacity:.6; }
+.device-art svg { width:94%; position:relative; z-index:1; }
+#ms07 .device-art { --glow:#267584; }
+#hesai .device-art { --glow:#6a51ac; }
+.lessons a { display:flex; gap:14px; align-items:center; min-height:58px; padding:10px 8px; font-weight:650; font-size:16px; line-height:1.45; transition:background .18s,color .18s; }
+.lessons a + a { border-top:1px solid #e5e7ef; }
+.lessons a > span { display:flex; align-items:baseline; gap:14px; }
+.lessons b { font-size:13px; color:#5160ca; font-variant-numeric:tabular-nums; }
+.lessons time { margin-left:auto; font-size:13px; font-weight:500; font-variant-numeric:tabular-nums; color:#586580; }
+.lessons a::after { content:""; width:36px; height:36px; flex:none; border-radius:50%; background:var(--navy) center / 16px 16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M4 2 14 8 4 14Z'/%3E%3C/svg%3E"); }
+.lessons a:is(:hover,:focus-visible) { background:#f3f5ff; color:#3848bd; }
+.lessons a:is(:hover,:focus-visible)::after { background-color:#4857d3; }
+.lessons a:focus-visible { outline:2px solid #5560ee; }
+body:has(.guide-player[open]) { overflow:hidden; }
+.guide-player { background:#101930; color:white; border:0; padding:0; width:min(94vw, 960px, 139dvh); max-width:96vw; max-height:96dvh; border-radius:16px; }
+.guide-player::backdrop { background:#050b1edb; }
+.guide-toolbar { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px 8px 18px; font-size:14px; line-height:1.45; }
+.guide-toolbar button { flex:none; width:40px; height:40px; border:0; color:white; background:#ffffff18; border-radius:50%; font-size:22px; }
+.guide-player video { display:block; width:100%; aspect-ratio:16/9; background:black; }
+.guide-player > a { display:block; padding:14px; text-align:center; color:#d2d9ff; font-size:13px; }
+.guide-player[data-format="portrait"] { width:min(94vw, max(260px, calc((94dvh - 128px) * .5625))); }
+.guide-player[data-format="portrait"] video { aspect-ratio:9/16; object-fit:cover; max-height:calc(96dvh - 120px); max-width:calc((96dvh - 120px) * .5625); margin:auto; }
+.guide-player video:fullscreen { object-fit:contain; max-width:none; max-height:none; }
+@media(max-width:940px) {
+  .device { gap:18px; padding:20px; }
+  .device-info { gap:14px; }
+  .device-art { width:84px; }
+  .device-info p { font-size:12px; }
+  .lessons a { font-size:14px; gap:9px; }
+}
+@media(max-width:700px) {
+  .guides-jump { grid-area:2 / 1; justify-self:start; min-height:36px; font-size:12px; margin:0; gap:5px; white-space:nowrap; }
+  .language-switch { grid-column:2; }
+  .explore { padding-bottom:16px; }
+  .tutorials { padding:36px 18px 60px; }
+  .tutorials .section-heading { position:relative; }
+  .tutorials h2 { margin-top:20px; font-size:clamp(29px,8vw,38px); }
+  .section-heading .cases-return { position:absolute; right:0; top:-10px; font-size:12px; }
+  .tutorials .section-kicker { font-size:10px; }
+  .guide-catalog { margin-top:22px; border:0; background:transparent; border-radius:0; }
+  .device { display:block; padding:16px 16px 6px; border:1px solid var(--line); background:white; border-radius:16px; }
+  .device + .device { margin-top:14px; }
+  .device-info { border-bottom:1px solid #e5e7ef; padding-bottom:14px; }
+  .device-art { width:68px; border-radius:10px; }
+  .device-info h3 { font-size:24px; }
+  .device-info p { margin-bottom:5px; }
+  .lessons a { padding:10px 0; min-height:60px; }
+  .lessons a > span { gap:8px; }
+  .lessons time, .lessons b { font-size:12px; }
+  .lessons a::after { width:32px; height:32px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

@@ -141,6 +141,12 @@ const localizedCaseTitles = { en: englishCaseTitles, ja: japaneseCaseTitles };
 const copy = {
   zh: {
     pageTitle: "Aholo 行业案例精选",
+    tutorialLink: "设备教程", tutorialHeading: "联名扫描设备教程", backToCases: "返回行业案例",
+    tutorialIntro: "3 款设备，6 节视频。选择你的设备，按需观看。",
+    x6Brand: "群核科技 × 影石创新", msBrand: "群核科技 × 华测导航", hesaiBrand: "群核科技 × 禾赛科技",
+    x6Lesson: "安装支架、连接相机与开始采集", hesaiDevice: "禾赛扫描仪", hesaiLesson: "设备操作、采集路线与补全扫描",
+    msLesson1: "开箱与组装", msLesson2: "采集指南与规范", msLesson3: "上传数据至 Aholo 并转化", msLesson4: "实景设计与混合渲染",
+    closePlayer: "关闭视频", originalVideo: "打开原视频 ↗",
     pageDescription: "按行业浏览 Aholo 折页中的空间智能与三维应用案例，有演示内容的卡片可直接查看。",
     brandLabel: "Aholo 行业案例首页", headerLink: "了解平台",
     heroTitle: "让空间案例<br><em>自己开口。</em>",
@@ -162,6 +168,12 @@ const copy = {
   },
   en: {
     pageTitle: "Aholo | Industry Case Collection",
+    tutorialLink: "Device guides", tutorialHeading: "Scanner tutorials", backToCases: "Back to cases",
+    tutorialIntro: "Choose your device to explore six video guides in Chinese.",
+    x6Brand: "Manycore × Insta360", msBrand: "Manycore × CHCNAV", hesaiBrand: "Manycore × Hesai",
+    x6Lesson: "Mount the camera, connect it and start capturing", hesaiDevice: "Hesai scanner", hesaiLesson: "Set up the scanner, plan your route and fill gaps",
+    msLesson1: "Unboxing and assembly", msLesson2: "Capture guidelines", msLesson3: "Upload and convert data in Aholo", msLesson4: "Real-world design and hybrid rendering",
+    closePlayer: "Close video", originalVideo: "Open original video ↗",
     pageDescription: "Explore Aholo's spatial intelligence and 3D use cases by industry. Open any case with a demo to learn more.",
     brandLabel: "Aholo case collection home", headerLink: "Explore Aholo",
     heroTitle: "Spaces speak.<br><em>Stories unfold.</em>",
@@ -183,6 +195,12 @@ const copy = {
   },
   ja: {
     pageTitle: "Aholo｜業界別事例集",
+    tutorialLink: "機器ガイド", tutorialHeading: "スキャナーの使い方", backToCases: "業界別事例に戻る",
+    tutorialIntro: "3機種の操作方法を、全6本の動画（中国語）でご紹介します。",
+    x6Brand: "群核科技 × Insta360", msBrand: "群核科技 × CHCNAV", hesaiBrand: "群核科技 × Hesai",
+    x6Lesson: "カメラの取り付け・接続から撮影開始まで", hesaiDevice: "Hesai スキャナー", hesaiLesson: "基本操作・撮影ルート・撮り漏れの補完",
+    msLesson1: "開封と組み立て", msLesson2: "スキャンの手順と注意点", msLesson3: "Aholo へのデータのアップロードと変換", msLesson4: "実景を使った設計とハイブリッドレンダリング",
+    closePlayer: "動画を閉じる", originalVideo: "元の動画を開く ↗",
     pageDescription: "Aholoの空間知能・3D活用事例を業界別にご紹介。デモのある事例はカードからご覧いただけます。",
     brandLabel: "Aholo 業界別事例集のトップ", headerLink: "サービスを見る",
     heroTitle: "空間が語る。<br><em>事例が伝わる。</em>",
@@ -331,8 +349,15 @@ heroArt.addEventListener("click", event => {
   suppressHeroClick = false;
 }, true);
 
+// Reserve space for lazy images so direct links to the guides land below all 30 cases.
+const caseSizes = [null, [672,370], [697,322], [500,333], [887,463], [577,324], [914,438],
+  [636,358], [684,342], [732,360], [625,347], [717,346], [659,360], [775,371], [583,334],
+  [1660,942], [586,782], [598,448], [639,306], [578,324], [706,434], [582,364], [618,343],
+  [594,441], [620,349], [1035,526], [690,344], [631,353], [588,331], [792,494], [807,497]];
+
 function cardMarkup(category, item) {
   const [id] = item;
+  const [width, height] = caseSizes[id];
   const url = caseUrl(item);
   const title = caseTitle(item);
   const tag = url ? "a" : "article";
@@ -341,7 +366,7 @@ function cardMarkup(category, item) {
     : "";
   const action = url ? `<span class="image-zoom" aria-hidden="true">${phrase("viewCase")}</span>` : "";
   return `<${tag} class="case-card${id === highlightedCase ? " is-target" : ""}" id="case-${id}" data-case-id="${id}" ${destination}>
-    <div class="case-image"><img alt="${phrase("caseImage")(title)}" loading="lazy" decoding="async">${action}</div>
+    <div class="case-image"><img width="${width}" height="${height}" alt="${phrase("caseImage")(title)}" loading="lazy" decoding="async">${action}</div>
     <div class="case-body">
       <div class="case-kind">${categoryName(category)} · ${String(id).padStart(2, "0")}</div>
       <h4 class="case-title">${title}</h4>
@@ -465,3 +490,28 @@ document.querySelector(".language-switch").addEventListener("click", event => {
 });
 
 applyLanguage();
+
+const guidePlayer = document.querySelector(".guide-player");
+const guideVideo = guidePlayer.querySelector("video");
+document.querySelectorAll(".lessons a[data-format]").forEach(link => {
+  link.addEventListener("click", event => {
+    if (!guidePlayer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    guidePlayer.dataset.format = link.dataset.format;
+    const device = link.closest(".device").querySelector("h3").textContent;
+    document.getElementById("lesson-title").textContent = device + " · " + link.querySelector("span").textContent;
+    guidePlayer.querySelector("a").href = link.href;
+    guideVideo.src = link.href;
+    guidePlayer.showModal();
+    guideVideo.play().catch(() => { /* Native controls and the original link remain available. */ });
+  });
+});
+guidePlayer.querySelector("button").addEventListener("click", () => guidePlayer.close());
+guidePlayer.addEventListener("click", event => {
+  if (event.target === guidePlayer) guidePlayer.close();
+});
+guidePlayer.addEventListener("close", () => {
+  guideVideo.pause();
+  guideVideo.removeAttribute("src");
+  guideVideo.load();
+});
